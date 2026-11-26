@@ -8,7 +8,7 @@ import "../models/mongoose/user.model.js";
 
 export const getAll = async (req, res) => {
   try {
-    let categories;
+    let categories = await Category.find();
 
     // TODO 1: consultar todas las categorías con populate de su virtual tasks (traer solo title y status). Guardar el resultado en categories.
 
@@ -30,7 +30,7 @@ export const remove = async (req, res) => {
     let category = null;
 
     // TODO 2: eliminar la categoría por id y, en cascada, eliminar todas las tareas que la referencian. Guardar la categoría eliminada en category.
-
+    await Category.updateMany({task:id},{pull:{Playlist:id}})
     if (!category) {
       return res
         .status(404)
