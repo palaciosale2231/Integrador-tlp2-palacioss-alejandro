@@ -1,6 +1,6 @@
 // * ARCHIVO A COMPLETAR
 import { Schema, model } from "mongoose";
-import { ListModel } from "../sequelize/list.model";
+import { ListModel } from "../sequelize/list.model.js";
 
 const userSchema = new Schema(
   {
@@ -27,15 +27,11 @@ const userSchema = new Schema(
 
 // TODO 3: definir el virtual populate "lists": listas cuyo campo owner referencia a este usuario (`ref`, `localField`, `foreignField`).
 
-userSchema.virtual(
-  "lists",
-  {
-    ref: ListModel,
-    localfield:"id",
-    foreignField:"owner"
-  }
-
-)
+userSchema.virtual("lists", {
+  ref: "Task",
+  localField: "_id",
+  foreignField: "owner",
+});
 
 const User = model("User", userSchema);
 

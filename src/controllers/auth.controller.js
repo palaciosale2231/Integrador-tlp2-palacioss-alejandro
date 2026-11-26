@@ -9,8 +9,8 @@ export const register = async (req, res) => {
   try {
     const { username, email, password } = matchedData(req);
 
-    // TODO 1: No guardar la contraseña recibida (`password`) en texto plano: transformarla antes de crear el usuario con `hashPassword`. El resultado debe quedar en `hashedPassword`.
-
+    // TODO 1: No guardar la contraseña recibida (`password`)
+    const hashedPassword = await hashPassword(password)
     const user = await UserModel.create({
       username,
       email,
@@ -46,6 +46,7 @@ export const login = async (req, res) => {
     }
 
     // TODO 2: Verificar con `comparePassword` si la contraseña enviada (`password`) corresponde a la guardada en el usuario (`user.password`). El resultado debe quedar en `isMatch`.
+    const isMatch = await comparePassword(password, user.password)
     if (!isMatch) {
       return res
         .status(401)
@@ -53,9 +54,10 @@ export const login = async (req, res) => {
     }
 
     // TODO 3: Generar con `signToken` el token de sesión del usuario, con su `id` y su `role` (`user.id`, `user.role`), para saber quién es y qué rol tiene. Guardarlo en `token`.
+    const token = signToken ({id: user.id, role: user.role})
 
     // TODO 4: Entregar el token al cliente con `res.cookie`, en una cookie llamada `token`, de modo que el navegador la guarde pero no pueda leerse desde JavaScript (`httpOnly`).
-
+    res.cookie("token",token,{httpOnly:true})
     return res.status(200).json({ message: "Login exitoso", data: null });
   } catch (error) {
     console.error(error);
@@ -68,7 +70,7 @@ export const login = async (req, res) => {
 export const logout = async (req, res) => {
   try {
     // TODO 5: Cerrar la sesión del usuario en el cliente borrando la cookie `token` con `res.clearCookie`.
-
+    res.clearCookie("token")
     return res.status(204).send();
   } catch (error) {
     console.error(error);

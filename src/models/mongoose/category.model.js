@@ -26,7 +26,7 @@ const categorySchema = new Schema(
 );
 
 // TODO 2: definir el virtual populate "tasks": tareas cuyo campo category referencia a esta categoría (`ref`, `localField`, `foreignField`).
- categorySchema,virtual(
+ categorySchema.virtual(
     "task",
   {
     ref: "Task",
