@@ -16,4 +16,5 @@ export const UserModel = sequelize.define(
     },
   },
   // TODO 1: En las opciones de `UserModel`, activar el borrado lógico (`paranoid`): al eliminar un usuario no se borra la fila, solo se completa la columna `deletedAt`.
+  {paranoid:true}
 );
